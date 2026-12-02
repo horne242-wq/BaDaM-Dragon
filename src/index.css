@@ -1,0 +1,384 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Barlow Condensed", system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, monospace;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    background-color: #06080b;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+    font-family: var(--font-sans);
+  }
+}
+
+/* ==========================================================================
+   RETRO-CYBERPUNK BRUSHED CHROME & DIE-CAST INDUSTRIAL CHASSIS SURFACES
+   ========================================================================== */
+.chrome-chassis {
+  background-color: #363d47;
+  background-image:
+    /* Mirror-polished brushed chrome specular reflection bands */
+    linear-gradient(
+      122deg,
+      rgba(255, 255, 255, 0.42) 0%,
+      rgba(226, 232, 240, 0.1) 14%,
+      rgba(12, 15, 20, 0.52) 31%,
+      rgba(241, 245, 249, 0.3) 48%,
+      rgba(10, 13, 18, 0.46) 69%,
+      rgba(226, 232, 240, 0.34) 86%,
+      rgba(255, 255, 255, 0.2) 100%
+    ),
+    /* Micro-machined horizontal lathe brushed-steel striations */
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.065) 0px,
+      rgba(255, 255, 255, 0.065) 1px,
+      rgba(0, 0, 0, 0.09) 1px,
+      rgba(0, 0, 0, 0.09) 2px,
+      transparent 2px,
+      transparent 4px
+    ),
+    /* Subtle industrial cross-grain anodized base */
+    linear-gradient(180deg, #6b7585 0%, #3b424d 24%, #20252d 58%, #343b46 86%, #525b68 100%);
+  box-shadow:
+    inset 0 2px 1.5px rgba(255, 255, 255, 0.72),
+    inset 0 -3px 7px rgba(0, 0, 0, 0.9),
+    inset 2px 0 2px rgba(255, 255, 255, 0.32),
+    inset -2px 0 2px rgba(255, 255, 255, 0.24),
+    0 0 0 1px rgba(15, 23, 42, 0.9),
+    0 24px 68px rgba(0, 0, 0, 0.95);
+}
+
+/* Lighter gleaming brushed chrome metal plate (for BaDaM Breath chassis & trims) */
+.chrome-chassis-silver {
+  background-color: #555e6b;
+  background-image:
+    linear-gradient(
+      118deg,
+      rgba(255, 255, 255, 0.52) 0%,
+      rgba(226, 232, 240, 0.16) 19%,
+      rgba(16, 20, 26, 0.38) 39%,
+      rgba(255, 255, 255, 0.44) 56%,
+      rgba(14, 18, 24, 0.4) 76%,
+      rgba(241, 245, 249, 0.38) 100%
+    ),
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.08) 0px,
+      rgba(255, 255, 255, 0.08) 1px,
+      rgba(0, 0, 0, 0.07) 1px,
+      rgba(0, 0, 0, 0.07) 2px,
+      transparent 2px,
+      transparent 3px
+    ),
+    linear-gradient(180deg, #8691a2 0%, #525b68 34%, #313842 74%, #616b7a 100%);
+  box-shadow:
+    inset 0 2px 1.5px rgba(255, 255, 255, 0.84),
+    inset 0 -3px 8px rgba(0, 0, 0, 0.88),
+    0 28px 80px rgba(0, 0, 0, 0.96);
+}
+
+/* Cyberpunk machined aluminum bezel with dark recessed channel */
+.chrome-bezel {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.035) 0px,
+      rgba(255, 255, 255, 0.035) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(155deg, #7c8796 0%, #3d444f 22%, #1b1f26 56%, #4c5563 84%, #727d8d 100%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.65),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.9),
+    0 4px 12px rgba(0, 0, 0, 0.72);
+}
+
+/* Industrial dark-steel chassis inlay bay */
+.recessed-bay {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.015) 0px,
+      rgba(255, 255, 255, 0.015) 1px,
+      transparent 1px,
+      transparent 6px
+    ),
+    linear-gradient(180deg, #0b0e12 0%, #141921 100%);
+  box-shadow:
+    inset 0 3px 9px rgba(0, 0, 0, 0.94),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.09),
+    0 1px 0 rgba(255, 255, 255, 0.34);
+}
+
+.stamped-plate {
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.04) 0px,
+      rgba(255, 255, 255, 0.04) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(165deg, #505866 0%, #2a3039 40%, #171b22 80%, #3a424d 100%);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.54),
+    inset 0 -2px 4px rgba(0, 0, 0, 0.88),
+    0 4px 10px rgba(0, 0, 0, 0.68);
+}
+
+/* Retro-cyberpunk industrial hazard micro-stripe trim */
+.cyber-hazard {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(239, 68, 68, 0.75) 0px,
+    rgba(239, 68, 68, 0.75) 5px,
+    rgba(12, 14, 18, 0.92) 5px,
+    rgba(12, 14, 18, 0.92) 10px
+  );
+  box-shadow:
+    inset 0 1px 1px rgba(0, 0, 0, 0.8),
+    0 0 8px rgba(239, 68, 68, 0.25);
+}
+
+.cyber-hazard-cyan {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(56, 189, 248, 0.72) 0px,
+    rgba(56, 189, 248, 0.72) 5px,
+    rgba(12, 14, 18, 0.92) 5px,
+    rgba(12, 14, 18, 0.92) 10px
+  );
+  box-shadow:
+    inset 0 1px 1px rgba(0, 0, 0, 0.8),
+    0 0 8px rgba(56, 189, 248, 0.25);
+}
+
+/* Machined retro-futuristic cooling louvers */
+.chrome-vents {
+  background-image: repeating-linear-gradient(
+    0deg,
+    #080a0d 0px,
+    #080a0d 2.5px,
+    rgba(255, 255, 255, 0.28) 2.5px,
+    rgba(255, 255, 255, 0.28) 3.5px,
+    transparent 3.5px,
+    transparent 6.5px
+  );
+}
+
+/* Cyber chassis side-bumper rubberized industrial rails */
+.cyber-rail {
+  background: linear-gradient(180deg, #1b1f26 0%, #0d1015 50%, #232832 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.25),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.9);
+}
+
+/* ==========================================================================
+   DEEP CURVED CRT CATHODE-RAY TUBE: SCANLINES, APERTURE GRILLE, FUZZ & FLICKER
+   ========================================================================== */
+.crt-housing {
+  background: radial-gradient(circle at 50% 42%, #131e21 0%, #070b0d 70%, #020304 100%);
+  box-shadow:
+    inset 0 0 38px rgba(0, 0, 0, 0.98),
+    inset 0 3px 14px rgba(0, 0, 0, 0.96),
+    inset 0 0 0 2px rgba(255, 255, 255, 0.08),
+    0 1.5px 0 rgba(255, 255, 255, 0.45);
+}
+
+/* Heavy retro CRT horizontal scanlines + subtle RGB phosphor shadow-mask vertical triads */
+.crt-scanlines {
+  background:
+    repeating-linear-gradient(
+      0deg,
+      rgba(0, 0, 0, 0.42) 0px,
+      rgba(0, 0, 0, 0.42) 1px,
+      rgba(255, 255, 255, 0.025) 1px,
+      rgba(255, 255, 255, 0.025) 2px,
+      transparent 2px,
+      transparent 3.5px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 40, 40, 0.045) 0px,
+      rgba(40, 255, 120, 0.045) 1px,
+      rgba(40, 140, 255, 0.045) 2px,
+      transparent 3px
+    );
+}
+
+/* Curved CRT convex glass glare + heavy darkened tube corners (vignette) */
+.crt-glass-glare {
+  background:
+    radial-gradient(ellipse at 22% 8%, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.03) 30%, transparent 56%),
+    radial-gradient(ellipse at 82% 92%, rgba(255, 255, 255, 0.04) 0%, transparent 45%),
+    radial-gradient(circle at 50% 50%, transparent 48%, rgba(0, 0, 0, 0.68) 100%);
+}
+
+/* Subtle atmospheric CRT voltage flicker (rare gentle dips, never harsh flashing) */
+@keyframes crtAtmosphereFlicker {
+  0%, 100% {
+    opacity: 1;
+  }
+  18% {
+    opacity: 0.985;
+  }
+  19% {
+    opacity: 0.92;
+  }
+  20% {
+    opacity: 1;
+  }
+  53% {
+    opacity: 0.99;
+  }
+  54% {
+    opacity: 0.94;
+  }
+  54.8% {
+    opacity: 0.995;
+  }
+  81% {
+    opacity: 0.98;
+  }
+  81.6% {
+    opacity: 0.9;
+  }
+  82.2% {
+    opacity: 0.97;
+  }
+  82.8% {
+    opacity: 0.93;
+  }
+  83.5% {
+    opacity: 1;
+  }
+}
+
+.crt-flicker {
+  animation: crtAtmosphereFlicker 6.8s infinite;
+}
+
+/* Hardware Hex Screw */
+.hex-screw {
+  background: radial-gradient(circle at 32% 28%, #f1f5f9 0%, #64748b 48%, #1c222a 100%);
+  box-shadow:
+    inset 0 1px 1px rgba(255, 255, 255, 0.8),
+    0 1.5px 3px rgba(0, 0, 0, 0.95);
+}
+
+/* Knurled Machined Chrome Knob */
+.knurled-knob {
+  background:
+    conic-gradient(
+      from 0deg,
+      #22262e 0deg,
+      #7c8696 15deg,
+      #252a33 30deg,
+      #94a3b8 45deg,
+      #2a303a 60deg,
+      #64748b 75deg,
+      #1e222a 90deg,
+      #8b96a6 105deg,
+      #242931 120deg,
+      #748091 135deg,
+      #20252d 150deg,
+      #a1adbe 165deg,
+      #282e38 180deg,
+      #6e7888 195deg,
+      #1d2128 210deg,
+      #8590a0 225deg,
+      #252a32 240deg,
+      #727d8d 255deg,
+      #1f232b 270deg,
+      #9aa6b8 285deg,
+      #262c35 300deg,
+      #6f7989 315deg,
+      #1e222a 330deg,
+      #808b9c 345deg,
+      #22262e 360deg
+    );
+  box-shadow:
+    0 6px 12px rgba(0, 0, 0, 0.82),
+    0 1px 2px rgba(0, 0, 0, 0.95),
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.55);
+}
+
+.knob-cap {
+  background: radial-gradient(circle at 35% 30%, #7d8796 0%, #373e48 54%, #181c22 100%);
+  box-shadow:
+    inset 0 1px 1.5px rgba(255, 255, 255, 0.55),
+    inset 0 -1.5px 3px rgba(0, 0, 0, 0.85);
+}
+
+/* Tactile Mechanical Switch Button */
+.mech-btn {
+  background: linear-gradient(180deg, #4f5866 0%, #2b3039 48%, #1d2128 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.48),
+    inset 0 -2px 3px rgba(0, 0, 0, 0.82),
+    0 3px 6px rgba(0, 0, 0, 0.76);
+}
+
+.mech-btn:active {
+  transform: translateY(1px);
+  box-shadow:
+    inset 0 2px 5px rgba(0, 0, 0, 0.92),
+    0 0 1px rgba(0, 0, 0, 0.95);
+}
+
+/* Heavy Milled Chrome Ocarina Key (BaDaM Breath) */
+.ocarina-key {
+  background:
+    repeating-linear-gradient(
+      90deg,
+      rgba(255, 255, 255, 0.045) 0px,
+      rgba(255, 255, 255, 0.045) 1px,
+      transparent 1px,
+      transparent 3px
+    ),
+    linear-gradient(180deg, #9aa6b8 0%, #64748b 18%, #333b46 58%, #1c2129 100%);
+  box-shadow:
+    inset 0 2px 1px rgba(255, 255, 255, 0.8),
+    inset 0 -3px 5px rgba(0, 0, 0, 0.88),
+    0 6px 14px rgba(0, 0, 0, 0.84);
+}
+
+.ocarina-key-pressed {
+  background: linear-gradient(180deg, #27303d 0%, #151a22 100%);
+  transform: translateY(2px) scale(0.985);
+  box-shadow:
+    inset 0 3px 8px rgba(0, 0, 0, 0.95),
+    0 0 24px var(--key-glow, rgba(56, 189, 248, 0.75));
+}
+
+/* Custom sleek dark scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #101216;
+}
+::-webkit-scrollbar-thumb {
+  background: #47505e;
+  border-radius: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "name": "BaDaM Dragon — Shift Software",
+  "description": "BaDaM (Bass and Drums and Melody) Dragon: an analog cyberpunk CRT X-Y pad loop maker, industrial synthesizer, arpeggiator, and voice sampler by Shift Software, vibe coded by Chris Horne.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
